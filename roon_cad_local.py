@@ -146,6 +146,9 @@ def display_art():
                         disp.clear()
                         image_roon.close()
                         del image_roon
+                        # Need to do this to turn off the back light
+                        if display_type == "2.0TFT":
+                            disp.close()
                         break
             sleep(1.7)
 
