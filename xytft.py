@@ -105,7 +105,8 @@ class Display:
         self._initialized = True
 
         self.clear("black")
-        lgpio.gpio_write(self.gpio, self.BL, 1)
+        # Keep the backlight off until the application needs to show content.
+        self.backlight(False)
 
     def _command(self, value):
 
@@ -679,6 +680,18 @@ class Display:
         )
 
         self.show(frame)
+
+    # --------------------------------------------------
+    # BACKLIGHT CONTROL
+    # --------------------------------------------------
+
+    def backlight(self, on=True):
+        """Turn the LCD backlight on or off without closing the display."""
+
+        if self._closed:
+            raise RuntimeError("Display is closed")
+
+        lgpio.gpio_write(self.gpio, self.BL, 1 if on else 0)
 
     # --------------------------------------------------
     # CLOSE DISPLAY

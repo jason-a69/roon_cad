@@ -69,6 +69,8 @@ elif display_type == "2.0TFT":
     disp = Display()
 
     disp.init()
+    # Keep the TFT backlight off until there is artwork to show.
+    disp.backlight(False)
 
 
 disp.clear()
@@ -136,6 +138,8 @@ def display_art():
                                         print("Error opening image for album ",album)
                                 else:
                                     try:
+                                        # Turn on the backlight only when artwork is ready.
+                                        disp.backlight(True)
                                         disp.ShowImage(disp.getbuffer(display_image))
                                     except:
                                         print("Error opening image for album ",album)
@@ -146,9 +150,9 @@ def display_art():
                         disp.clear()
                         image_roon.close()
                         del image_roon
-                        # Need to do this to turn off the back light
+                        # Keep the display initialized, but turn its backlight off.
                         if display_type == "2.0TFT":
-                            disp.close()
+                            disp.backlight(False)
                         break
             sleep(1.7)
 
